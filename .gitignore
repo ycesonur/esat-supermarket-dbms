@@ -1,0 +1,7 @@
+# Only the SQL scripts and diagrams are published.
+# The report, screenshots and the submission zip contain personal details.
+*.docx
+*.pdf
+*.zip
+screenshots/
+screenshots_ssms/

@@ -1,0 +1,111 @@
+erDiagram
+    SUPPLIER ||--o{ PURCHASE : "supplies"
+    PURCHASE ||--|{ PURCHASEITEM : "contains"
+    PRODUCT ||--o{ PURCHASEITEM : "is bought in"
+    PRODUCT ||--o{ SHELFSTOCK : "is displayed on"
+    PRODUCT ||--o| WAREHOUSESTOCK : "is stored in"
+    CATEGORY ||--o{ PRODUCT : "groups"
+    PRODUCT ||--o{ SALEITEM : "is sold in"
+    SALE ||--|{ SALEITEM : "contains"
+    PAYMENTTYPE ||--o{ SALE : "is used in"
+    EMPLOYEE ||--o{ SALE : "completes (cashier)"
+    MEMBER |o--o{ SALE : "buys"
+    SALE ||--o| DELIVERY : "is delivered by"
+    EMPLOYEE ||--o{ DELIVERY : "delivers (courier)"
+    EMPLOYEE ||--o{ PURCHASE : "receives goods"
+    MEMBER ||--o{ CREDITPAYMENT : "pays back"
+
+    CATEGORY {
+        int CategoryID PK
+        nvarchar CategoryName
+    }
+    SUPPLIER {
+        int SupplierID PK
+        nvarchar CompanyName
+        varchar Phone
+        nvarchar Address
+    }
+    EMPLOYEE {
+        int EmployeeID PK
+        nvarchar FirstName
+        nvarchar LastName
+        varchar Role
+        varchar Phone
+        date HireDate
+        bit IsActive
+    }
+    MEMBER {
+        int MemberID PK
+        nvarchar FirstName
+        nvarchar LastName
+        varchar Phone
+        nvarchar Address
+        decimal MonthlyFee
+        date MembershipStart
+        date MembershipEnd
+    }
+    PAYMENTTYPE {
+        int PaymentTypeID PK
+        nvarchar TypeName
+    }
+    PRODUCT {
+        int ProductID PK
+        varchar Barcode
+        nvarchar ProductName
+        varchar Unit
+        decimal SalePrice
+        tinyint VatRate
+        int MinStock
+        int CategoryID FK
+    }
+    PURCHASE {
+        int PurchaseID PK
+        date PurchaseDate
+        int SupplierID FK
+        int EmployeeID FK
+    }
+    PURCHASEITEM {
+        int PurchaseID PK,FK
+        int ProductID PK,FK
+        decimal Quantity
+        decimal UnitCost
+    }
+    WAREHOUSESTOCK {
+        int ProductID PK,FK
+        decimal Quantity
+        date LastUpdated
+    }
+    SHELFSTOCK {
+        int ProductID PK,FK
+        varchar ShelfCode PK
+        decimal Quantity
+    }
+    SALE {
+        int SaleID PK
+        datetime2 SaleDate
+        int EmployeeID FK
+        int MemberID FK
+        int PaymentTypeID FK
+        date DueDate
+    }
+    SALEITEM {
+        int SaleID PK,FK
+        int ProductID PK,FK
+        decimal Quantity
+        decimal UnitPrice
+    }
+    DELIVERY {
+        int DeliveryID PK
+        int SaleID FK
+        int EmployeeID FK
+        nvarchar Address
+        varchar Status
+        datetime2 DeliveredAt
+    }
+    CREDITPAYMENT {
+        int CreditPaymentID PK
+        int MemberID FK
+        date PaymentDate
+        decimal Amount
+        nvarchar Note
+    }
